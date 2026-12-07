@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Bangladesh EV Outlook | Research Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162238;
+      --muted: #718096;
+      --line: #e8edf3;
+      --paper: #f5f7fb;
+      --card: #fff;
+      --navy: #101a2b;
+      --green: #0c8b68;
+      --green-soft: #e7f6f1;
+      --blue: #4775e8;
+      --blue-soft: #edf2ff;
+      --orange: #e99a35;
+      --red: #d76666;
+      --shadow: 0 8px 26px rgba(27, 44, 71, .045);
+    }
+    * { box-sizing: border-box; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; font-size: 14px; }
+    button, select, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+    .sidebar { background: var(--navy); color: #d5deeb; padding: 27px 17px 20px; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 9px 31px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 800; background: linear-gradient(145deg, #39b994, #15846d); box-shadow: 0 7px 17px #0e7e6650; }
+    .brand-name { color: #fff; font: 800 14px Manrope, sans-serif; letter-spacing: -.3px; }
+    .brand-sub { color: #8290a5; font-size: 10px; margin-top: 3px; }
+    .nav-label { color: #77869b; font-size: 10px; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase; padding: 0 11px 9px; }
+    .nav { display: grid; gap: 5px; }
+    .nav-btn { border: 0; color: #aab6c8; background: transparent; padding: 11px 12px; border-radius: 9px; text-align: left; display: flex; align-items: center; gap: 12px; font-size: 12px; transition: .18s ease; }
+    .nav-btn:hover { color: #fff; background: #ffffff0d; }
+    .nav-btn.active { color: #fff; background: #ffffff14; box-shadow: inset 3px 0 #46c39e; }
+    .nav-icon { width: 17px; color: #8d9cb1; font-size: 15px; text-align: center; }
+    .nav-btn.active .nav-icon { color: #66d3b2; }
+    .main { min-width: 0; padding: 27px clamp(18px, 3.2vw, 46px) 40px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 27px; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    h1 { font: 800 clamp(23px, 2.5vw, 31px) Manrope, sans-serif; letter-spacing: -.9px; margin: 5px 0 5px; }
+    .subtitle { color: var(--muted); font-size: 12px; }
+    .updated { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); background: #fff; border-radius: 9px; color: #607087; white-space: nowrap; font-size: 10px; }
+    .update-mark { color: var(--green); font-size: 13px; }
+    .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-bottom: 18px; }
+    .filter-control { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 0 10px; min-height: 38px; }
+    .filter-control label { color: #8995a7; font-size: 10px; }
+    .filter-control select { color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 11px; font-weight: 600; min-width: 106px; }
+    .year-filter { display: flex; align-items: center; gap: 6px; padding: 0 11px; min-height: 38px; border: 1px solid var(--line); background: #fff; border-radius: 9px; }
+    .year-filter span { color: #8995a7; font-size: 10px; }
+    .year-filter select { border: 0; outline: 0; color: var(--ink); font-size: 11px; font-weight: 600; background: transparent; }
+    .filter-label { color: #8995a7; font-size: 10px; margin-right: 1px; }
+    .category-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; gap: 6px; align-items: center; padding: 7px 9px; border: 1px solid var(--line); background: #fff; border-radius: 20px; color: #56657a; font-size: 10px; user-select: none; }
+    .chip input { accent-color: var(--green); width: 12px; height: 12px; margin: 0; }
+    .chip-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .text-btn { border: 0; background: transparent; padding: 5px 2px; color: var(--blue); font-size: 10px; font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 18px; }
+    .kpi, .panel, .table-panel { background: var(--card); border: 1px solid #edf0f5; border-radius: 12px; box-shadow: var(--shadow); }
+    .kpi { padding: 16px 17px 15px; min-height: 117px; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #758297; font-size: 10px; font-weight: 600; }
+    .kpi-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; background: var(--green-soft); color: var(--green); font-size: 14px; }
+    .kpi:nth-child(2) .kpi-icon { background: var(--blue-soft); color: var(--blue); }
+    .kpi:nth-child(3) .kpi-icon { background: #fff4e5; color: #d88a26; }
+    .kpi:nth-child(4) .kpi-icon { background: #f0edff; color: #7862d8; }
+    .kpi-value { margin-top: 10px; font: 800 24px Manrope, sans-serif; letter-spacing: -.65px; }
+    .kpi-foot { color: #9aa4b3; font-size: 9px; margin-top: 3px; }
+    .tabs { display: flex; align-items: center; gap: 5px; border-bottom: 1px solid var(--line); margin: 5px 0 17px; overflow-x: auto; }
+    .tab { flex: 0 0 auto; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 11px 13px 10px; color: #8390a3; font-size: 11px; font-weight: 600; }
+    .tab:hover { color: var(--ink); }
+    .tab.active { color: var(--green); border-bottom-color: var(--green); }
+    .page { display: none; }
+    .page.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 14px; margin-bottom: 14px; }
+    .grid-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .panel { padding: 17px 18px 14px; min-width: 0; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+    .panel-title { font: 700 13px Manrope, sans-serif; letter-spacing: -.15px; }
+    .panel-sub { color: #909bac; font-size: 10px; margin-top: 4px; }
+    .panel-tag { color: #78879b; background: #f5f7fa; border-radius: 20px; padding: 5px 8px; white-space: nowrap; font-size: 9px; }
+    .chart-wrap { position: relative; height: 260px; }
+    .chart-wrap.tall { height: 300px; }
+    .chart-wrap.short { height: 235px; }
+    .chart-empty { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; background: #ffffffd9; z-index: 1; }
+    .table-panel { overflow: hidden; margin-bottom: 14px; }
+    .table-head { padding: 16px 18px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .table-tools { display: flex; gap: 8px; }
+    .search { border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; width: min(230px, 38vw); outline: none; font-size: 10px; }
+    .search:focus { border-color: #9bb2f4; }
+    .action-btn { border: 1px solid var(--line); border-radius: 7px; background: #fff; color: #53647a; padding: 8px 10px; font-size: 10px; font-weight: 600; }
+    .action-btn:hover { border-color: #b7c5d8; }
+    .table-scroll { overflow: auto; max-height: 510px; border-top: 1px solid var(--line); }
+    table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+    th { position: sticky; top: 0; z-index: 1; background: #f8fafc; color: #8793a4; text-align: right; padding: 10px 12px; font-size: 9px; font-weight: 700; letter-spacing: .25px; }
+    td { border-top: 1px solid #f0f2f6; color: #526176; text-align: right; padding: 9px 12px; font-size: 10px; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    tbody tr:hover { background: #f8fbff; }
+    .scenario-badge { display: inline-block; border-radius: 20px; padding: 3px 7px; font-size: 9px; font-weight: 700; text-transform: capitalize; }
+    .scenario-low { background: #edf2ff; color: #4e6cc5; }
+    .scenario-medium { background: #e7f6f1; color: #18866b; }
+    .scenario-high { background: #fff1e2; color: #c97b22; }
+    .data-footer { color: #98a2b1; text-align: center; font-size: 9px; padding: 12px 0 2px; }
+    .loading { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: #f5f7fb; }
+    .loading-box { text-align: center; color: #69798f; }
+    .spinner { margin: 0 auto 13px; width: 31px; height: 31px; border: 3px solid #dfe8e7; border-top-color: var(--green); border-radius: 50%; animation: spin .75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error { display: none; position: fixed; z-index: 11; inset: 0; background: var(--paper); padding: 25px; }
+    .error-card { max-width: 650px; margin: 10vh auto; background: #fff; border: 1px solid #f1d7d7; border-radius: 13px; padding: 24px; box-shadow: var(--shadow); }
+    .error-card h2 { font: 800 20px Manrope, sans-serif; margin: 0 0 8px; color: #a04444; }
+    .error-card p, .error-card li { color: #66758a; font-size: 12px; line-height: 1.7; }
+    .error-card code { background: #f1f3f6; padding: 2px 5px; border-radius: 4px; }
+    @media (max-width: 1050px) {
+      .shell { grid-template-columns: 205px minmax(0, 1fr); }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .shell { display: block; }
+      .sidebar { padding: 12px 14px; }
+      .brand { padding: 0 4px 12px; }
+      .nav-label { display: none; }
+      .nav { display: flex; overflow: auto; gap: 4px; }
+      .nav-btn { flex: 0 0 auto; padding: 9px 10px; font-size: 10px; }
+      .nav-btn.active { box-shadow: inset 0 -2px #46c39e; }
+      .nav-icon { display: none; }
+      .main { padding: 21px 14px 28px; }
+      .topline { align-items: flex-start; }
+      .updated { display: none; }
+      .category-filters { width: 100%; }
+      .chip-tools { margin-left: 0; }
+      .grid-equal { grid-template-columns: minmax(0, 1fr); }
+      .chart-wrap, .chart-wrap.tall { height: 245px; }
+      .table-head { align-items: flex-start; flex-direction: column; }
+      .table-tools { width: 100%; flex-wrap: wrap; }
+      .search { flex: 1 1 180px; width: auto; }
+      .panel { padding: 14px 12px 12px; }
+      .panel-head { flex-wrap: wrap; }
+    }
+    @media (max-width: 440px) {
+      .kpis { gap: 8px; }
+      .kpi { padding: 12px; min-height: 105px; }
+      .kpi-value { font-size: 20px; }
+      .kpi-top { font-size: 9px; }
+      .filters { gap: 7px; }
+      .filter-control { max-width: 100%; }
+      .filter-control select { min-width: 0; }
+      .year-filter { padding: 0 7px; gap: 3px; }
+      .year-filter select { font-size: 10px; }
+      .table-tools .action-btn { flex: 1 0 auto; }
+      .chart-wrap, .chart-wrap.short { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <div class="loading-box"><div class="spinner"></div><div>Loading project data…</div></div>
+  </div>
+  <div class="error" id="error">
+    <div class="error-card">
+      <h2>Couldn’t load the project data</h2>
+      <p id="error-message"></p>
+      <p>This dashboard reads the project’s CSV outputs using relative URLs. Open it through a local web server from the project folder instead of double-clicking the HTML file.</p>
+      <ol>
+        <li>Open PowerShell in <code>Bangladesh_EV_Research</code>.</li>
+        <li>Run <code>python -m http.server 8000</code>.</li>
+        <li>Visit <code>http://localhost:8000/dashboard/bangladesh_ev_dashboard.html</code>.</li>
+      </ol>
+      <p>Chart.js and Papa Parse are loaded from jsDelivr, so an internet connection is required.</p>
+    </div>
+  </div>
+  <div class="shell" id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">e</div>
+        <div><div class="brand-name">EV OUTLOOK</div><div class="brand-sub">BANGLADESH RESEARCH</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Dashboard sections">
+        <button class="nav-btn active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-btn" data-page="impacts"><span class="nav-icon">⌁</span>Impacts &amp; costs</button>
+        <button class="nav-btn" data-page="models"><span class="nav-icon">◉</span>Model validation</button>
+        <button class="nav-btn" data-page="data"><span class="nav-icon">▤</span>Data explorer</button>
+        <button class="nav-btn" data-page="evidence"><span class="nav-icon">◌</span>Bangladesh evidence</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topline">
+        <div>
+          <div class="eyebrow">Transport transition · Bangladesh</div>
+          <h1>Bangladesh EV Outlook</h1>
+          <div class="subtitle">Scenario projections and impact assessment · 2027–2040</div>
+        </div>
+        <div class="updated"><span class="update-mark">●</span><span></span></div>
+      </header>
+      <section class="filters" aria-label="Dashboard filters">
+        <div class="filter-control"><label for="scenario-select">KPI scenario</label><select id="scenario-select"></select></div>
+        <div class="year-filter"><span>Years</span><select id="year-start" aria-label="Start year"></select><span>to</span><select id="year-end" aria-label="End year"></select></div>
+        <span class="filter-label">Vehicle categories</span>
+        <div class="category-filters" id="category-filters"></div>
+        <div class="chip-tools"><button class="text-btn" id="select-all">All</button><button class="text-btn" id="clear-all">Clear</button></div>
+      </section>
+
+      <section class="kpis" aria-label="Selected scenario summary">
+        <article class="kpi"><div class="kpi-top"><span>Annual EV sales</span><span class="kpi-icon">↗</span></div><div class="kpi-value" id="kpi-sales">—</div><div class="kpi-foot" id="kpi-sales-foot">Selected year and categories</div></article>
+        <article class="kpi"><div class="kpi-top"><span>Active EV fleet</span><span class="kpi-icon">▣</span></div><div class="kpi-value" id="kpi-fleet">—</div><div class="kpi-foot" id="kpi-fleet-foot">Estimated active stock</div></article>
+        <article class="kpi"><div class="kpi-top"><span>EV electricity demand</span><span class="kpi-icon">ϟ</span></div><div class="kpi-value" id="kpi-energy">—</div><div class="kpi-foot">GWh · annual demand</div></article>
+        <article class="kpi"><div class="kpi-top"><span>Avoided ICE emissions</span><span class="kpi-icon">◎</span></div><div class="kpi-value" id="kpi-co2">—</div><div class="kpi-foot">ktCO₂e · operational estimate</div></article>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Dashboard pages">
+        <button class="tab active" data-page="overview" role="tab">Forecast overview</button>
+        <button class="tab" data-page="impacts" role="tab">Impacts &amp; costs</button>
+        <button class="tab" data-page="models" role="tab">Model validation</button>
+        <button class="tab" data-page="data" role="tab">Data explorer</button>
+        <button class="tab" data-page="evidence" role="tab">Bangladesh evidence</button>
+      </div>
+
+      <section class="page active" id="page-overview">
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Annual EV sales by scenario</div><div class="panel-sub">All scenarios shown · filtered vehicle categories</div></div><span class="panel-tag">vehicles / year</span></div>
+            <div class="chart-wrap tall"><canvas id="sales-chart"></canvas><div class="chart-empty" id="sales-empty">Select at least one vehicle category</div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Projected active fleet</div><div class="panel-sub">Survival-adjusted vehicle stock</div></div><span class="panel-tag">active EVs</span></div>
+            <div class="chart-wrap tall"><canvas id="fleet-chart"></canvas><div class="chart-empty" id="fleet-empty">Select at least one vehicle category</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-impacts">
+        <div class="grid-equal">
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Operational and avoided CO₂e</div><div class="panel-sub">Annual total for selected categories</div></div><span class="panel-tag">tCO₂e</span></div>
+            <div class="chart-wrap"><canvas id="co2-chart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Electricity demand</div><div class="panel-sub">EV charging energy requirement</div></div><span class="panel-tag">GWh / year</span></div>
+            <div class="chart-wrap"><canvas id="energy-chart"></canvas></div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head"><div><div class="panel-title">Consumer fuel and electricity costs</div><div class="panel-sub">Annual sums of modeled expenditure fields; nominal BDT, not discounted</div></div><span class="panel-tag">million BDT</span></div>
+          <div class="chart-wrap"><canvas id="cost-chart"></canvas></div>
+        </article>
+        <article class="panel" style="margin-top:14px">
+          <div class="panel-head"><div><div class="panel-title">Survey-profile electricity sensitivity</div><div class="panel-sub">Baseline vs respondent-median daily travel · matched categories only</div></div><span class="panel-tag">GWh / year</span></div>
+          <div class="chart-wrap"><canvas id="survey-energy-chart"></canvas></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-models">
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Test-set error comparison</div><div class="panel-sub">Models with test-split results</div></div><span class="panel-tag">RMSE</span></div>
+            <div class="chart-wrap tall"><canvas id="model-chart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Evaluation snapshot</div><div class="panel-sub">All available model and split results</div></div></div>
+            <div class="table-scroll" style="max-height:300px">
+              <table id="model-table"><thead><tr><th>Model</th><th>Split</th><th>n</th><th>MAE</th><th>RMSE</th><th>WAPE</th><th>sMAPE</th><th>R²</th></tr></thead><tbody></tbody></table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-data">
+        <article class="table-panel">
+          <div class="table-head">
+            <div><div class="panel-title">Impact assessment records</div><div class="panel-sub" id="table-count">Filtered project data</div></div>
+            <div class="table-tools"><input class="search" id="table-search" type="search" placeholder="Search category or scenario…" aria-label="Search data table"><button class="action-btn" id="download-csv">Download CSV</button></div>
+          </div>
+          <div class="table-scroll">
+            <table id="impact-table">
+              <thead><tr><th>Year</th><th>Vehicle category</th><th>Scenario</th><th>EV sales</th><th>Active fleet</th><th>Demand (GWh)</th><th>Operational CO₂e (t)</th><th>Avoided ICE CO₂e (t)</th><th>Net CO₂ change (t)</th><th>Fuel cost avoided (BDT)</th><th>Electricity cost (BDT)</th><th>Survey n</th><th>Survey demand (GWh)</th><th>Survey running-cost saving (BDT)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+        <div class="data-footer">Values are read from the project’s generated CSV outputs; displayed totals are calculated in the browser.</div>
+      </section>
+      <section class="page" id="page-evidence">
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Informal active-fleet trend models</div><div class="panel-sub">Alternative extrapolations from 2011–2025 estimates</div></div><span class="panel-tag">estimated vehicles</span></div>
+            <div class="chart-wrap tall"><canvas id="local-fleet-chart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Local chronological evaluation</div><div class="panel-sub">Validation and held-out test results</div></div></div>
+            <div class="table-scroll" style="max-height:300px">
+              <table id="local-model-table"><thead><tr><th>Model</th><th>Split</th><th>Train through</th><th>n</th><th>MAE</th><th>RMSE</th><th>sMAPE</th></tr></thead><tbody></tbody></table>
+            </div>
+          </article>
+        </div>
+        <div class="grid-equal">
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">EV user survey profile</div><div class="panel-sub">Aggregated sample medians · respondent IDs and comments excluded</div></div><span class="panel-tag">n = 212</span></div>
+            <div class="table-scroll" style="max-height:330px">
+              <table id="survey-table"><thead><tr><th>Type</th><th>Sample n</th><th>Daily km</th><th>Range km</th><th>Current BDT/day</th><th>Previous BDT/day</th><th>Maintenance saving BDT/month</th></tr></thead><tbody></tbody></table>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><div class="panel-title">Reported formal registrations</div><div class="panel-sub">Available local annual observations only</div></div><span class="panel-tag">vehicles / year</span></div>
+            <div class="table-scroll" style="max-height:330px">
+              <table id="formal-table"><thead><tr><th>Year</th><th>Registrations</th><th>Status</th></tr></thead><tbody></tbody></table>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div class="data-footer">Bangladesh EV Research · scenario projections · 2027–2040</div>
+    </main>
+  </div>
+  <script>
+    "use strict";
+    const FILES = {
+      impact: "../results/impact_assessment/environmental_energy_impact.csv",
+      forecast: "../results/forecasts/ev_sales_forecasts_2027_2040.csv",
+      fleet: "../results/forecasts/active_ev_fleet_2027_2040.csv",
+      evaluation: "../results/tables/model_evaluation.csv",
+      localEvaluation: "../results/tables/bangladesh_local_model_evaluation.csv",
+      surveySummary: "../results/tables/ev_user_survey_summary.csv",
+      localFleetForecast: "../results/forecasts/bangladesh_informal_fleet_trend_2027_2040.csv",
+      formalHistory: "../results/tables/bangladesh_formal_ev_registration_history.csv"
+    };
+    const COLORS = { low: "#6684e8", medium: "#17a47b", high: "#ed9e3b" };
+    const CATEGORY_COLORS = ["#17a47b", "#6684e8", "#ed9e3b", "#9b7ce0", "#37a9bc", "#e27583", "#798aa2", "#b89a56"];
+    const state = { impact: [], forecast: [], fleet: [], evaluation: [], localEvaluation: [], surveySummary: [], localFleetForecast: [], formalHistory: [], charts: {}, categories: [], start: 2027, end: 2040, scenario: "medium" };
+    const number = value => Number(value) || 0;
+    const format = (value, digits = 0) => new Intl.NumberFormat("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(number(value));
+    const formatNullable = (value, digits = 0) => value === null || value === undefined || !Number.isFinite(Number(value)) ? "—" : format(value, digits);
+    const categoryLabel = value => String(value || "").replace(/^electric_/, "").replace(/_/g, " ").replace(/\b\w/g, char => char.toUpperCase());
+    const scenarioLabel = value => String(value || "").charAt(0).toUpperCase() + String(value || "").slice(1);
+    const sum = (rows, key) => rows.reduce((total, row) => total + number(row[key]), 0);
+
+    async function loadCsv(path) {
+      const response = await fetch(new URL(path, window.location.href), { cache: "no-store" });
+      if (!response.ok) throw new Error(`${path} returned HTTP ${response.status}`);
+      const text = await response.text();
+      const parsed = Papa.parse(text, { header: true, dynamicTyping: true, skipEmptyLines: true });
+      if (parsed.errors.length) throw new Error(`${path}: ${parsed.errors[0].message}`);
+      if (!parsed.data.length) throw new Error(`${path} contains no data rows`);
+      return parsed.data;
+    }
+
+    function filtered(rows, scenario) {
+      return rows.filter(row => Number(row.year) >= state.start && Number(row.year) <= state.end &&
+        state.categories.includes(row.vehicle_category) && (!scenario || row.scenario === scenario));
+    }
+
+    function aggregate(rows, key, scenario) {
+      const selected = rows.filter(row => row.scenario === scenario && state.categories.includes(row.vehicle_category) &&
+        Number(row.year) >= state.start && Number(row.year) <= state.end);
+      const years = Array.from({ length: state.end - state.start + 1 }, (_, index) => state.start + index);
+      return years.map(year => selected.filter(row => Number(row.year) === year).reduce((total, row) => total + number(row[key]), 0));
+    }
+
+    function aggregateSurveyImpact(field) {
+      const selected = state.impact.filter(row => state.categories.includes(row.vehicle_category) &&
+        number(row.survey_sample_n) > 0 && Number(row.year) >= state.start && Number(row.year) <= state.end);
+      const years = Array.from({ length: state.end - state.start + 1 }, (_, index) => state.start + index);
+      return years.map(year => selected.filter(row => row.scenario === state.scenario && Number(row.year) === year)
+        .reduce((total, row) => total + number(row[field]), 0) / 1000000);
+    }
+
+    function chartOptions(yTitle, beginAtZero = true) {
+      return {
+        responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 7, boxHeight: 7, padding: 17, color: "#78869a", font: { family: "DM Sans", size: 10 } } },
+          tooltip: { backgroundColor: "#142238", padding: 10, titleFont: { family: "DM Sans", size: 11 }, bodyFont: { family: "DM Sans", size: 10 }, callbacks: { label: item => `${item.dataset.label}: ${format(item.parsed.y, 1)}` } }
+        },
+        scales: {
+          x: { grid: { display: false }, border: { display: false }, ticks: { color: "#909bad", font: { family: "DM Sans", size: 9 } } },
+          y: { beginAtZero, title: { display: Boolean(yTitle), text: yTitle, color: "#9aa4b2", font: { family: "DM Sans", size: 9, weight: "500" } }, grid: { color: "#edf0f4", drawTicks: false }, border: { display: false }, ticks: { color: "#909bad", font: { family: "DM Sans", size: 9 }, maxTicksLimit: 6, callback: value => Number(value).toLocaleString("en-US") } }
+        }
+      };
+    }
+
+    function drawChart(id, config) {
+      if (state.charts[id]) state.charts[id].destroy();
+      const canvas = document.getElementById(id);
+      state.charts[id] = new Chart(canvas, config);
+    }
+
+    function lineDatasets(rows, field, label, fill = false) {
+      return ["low", "medium", "high"].map((scenario, index) => ({
+        label: scenarioLabel(scenario), data: aggregate(rows, field, scenario),
+        borderColor: COLORS[scenario], backgroundColor: fill ? `${COLORS[scenario]}18` : COLORS[scenario],
+        borderWidth: scenario === state.scenario ? 2.7 : 2, pointRadius: 0, pointHoverRadius: 4, tension: .32, fill: fill && index === 1
+      }));
+    }
+
+    function updateOverviewCharts() {
+      const labels = Array.from({ length: state.end - state.start + 1 }, (_, index) => state.start + index);
+      const hasCategories = state.categories.length > 0;
+      ["sales-empty", "fleet-empty"].forEach(id => document.getElementById(id).style.display = hasCategories ? "none" : "flex");
+      drawChart("sales-chart", { type: "line", data: { labels, datasets: lineDatasets(state.forecast, "annual_ev_sales", "Annual sales") }, options: chartOptions("EV sales") });
+      drawChart("fleet-chart", { type: "line", data: { labels, datasets: lineDatasets(state.fleet, "active_ev_fleet", "Active fleet", true) }, options: chartOptions("Active vehicles") });
+    }
+
+    function updateImpactCharts() {
+      const labels = Array.from({ length: state.end - state.start + 1 }, (_, index) => state.start + index);
+      const co2Sets = [
+        { field: "operational_co2_tco2e", label: "Operational EV emissions", color: "#6684e8" },
+        { field: "avoided_ice_co2_tco2e", label: "Avoided ICE emissions", color: "#17a47b" },
+        { field: "net_operational_co2_change_tco2e", label: "Net CO₂ change", color: "#e27583" }
+      ].map(item => ({ label: item.label, data: aggregate(state.impact, item.field, state.scenario), borderColor: item.color, backgroundColor: item.color + "18", borderWidth: 2, pointRadius: 0, tension: .3, fill: false }));
+      drawChart("co2-chart", { type: "line", data: { labels, datasets: co2Sets }, options: chartOptions("tCO₂e", false) });
+      drawChart("energy-chart", { type: "line", data: { labels, datasets: [{
+        label: "EV electricity demand (GWh)", data: aggregate(state.impact, "ev_electricity_demand_kwh", state.scenario).map(value => value / 1000000),
+        borderColor: "#e99a35", backgroundColor: "#e99a3518", borderWidth: 2.3, pointRadius: 0, tension: .3, fill: true
+      }] }, options: chartOptions("GWh") });
+      const costSets = [
+        { key: "consumer_avoided_fuel_cost_bdt", label: "Fuel cost avoided", color: "#17a47b" },
+        { key: "ev_electricity_cost_bdt", label: "EV electricity cost", color: "#6684e8" },
+        { key: "net_consumer_fuel_electricity_difference_bdt", label: "Net fuel–electricity difference", color: "#e99a35" }
+      ].map(item => ({ label: item.label, data: aggregate(state.impact, item.key, state.scenario).map(value => value / 1000000), borderColor: item.color, backgroundColor: item.color + "18", borderWidth: 2, pointRadius: 0, tension: .3, fill: false }));
+      drawChart("cost-chart", { type: "line", data: { labels, datasets: costSets }, options: chartOptions("million BDT") });
+      drawChart("survey-energy-chart", { type: "line", data: { labels, datasets: [
+        { label: "Baseline demand · matched categories", data: aggregateSurveyImpact("ev_electricity_demand_kwh"), borderColor: "#6684e8", borderWidth: 2, pointRadius: 0, tension: .3 },
+        { label: "Survey-profile demand · matched categories", data: aggregateSurveyImpact("survey_adjusted_ev_electricity_demand_kwh"), borderColor: "#17a47b", borderWidth: 2, pointRadius: 0, tension: .3 }
+      ] }, options: chartOptions("GWh") });
+    }
+
+    function updateKpis() {
+      const rows = state.impact.filter(row => row.scenario === state.scenario && Number(row.year) === state.end && state.categories.includes(row.vehicle_category));
+      const sales = sum(rows, "annual_ev_sales");
+      const fleet = sum(rows, "active_ev_fleet");
+      const energy = sum(rows, "ev_electricity_demand_kwh") / 1000000;
+      const co2 = sum(rows, "avoided_ice_co2_tco2e") / 1000;
+      document.getElementById("kpi-sales").textContent = format(sales);
+      document.getElementById("kpi-fleet").textContent = format(fleet);
+      document.getElementById("kpi-energy").textContent = `${format(energy, 2)} GWh`;
+      document.getElementById("kpi-co2").textContent = `${format(co2, 2)} kt`;
+      const context = `${scenarioLabel(state.scenario)} · ${state.end} · ${state.categories.length} categories`;
+      document.getElementById("kpi-sales-foot").textContent = context;
+      document.getElementById("kpi-fleet-foot").textContent = context + " · survival-adjusted";
+    }
+
+    function updateModelResults() {
+      const body = document.querySelector("#model-table tbody");
+      body.innerHTML = "";
+      state.evaluation.forEach(row => {
+        const tr = document.createElement("tr");
+        [row.model, row.split, format(row.n), format(row.MAE, 2), format(row.RMSE, 2), format(row.WAPE, 2), format(row.sMAPE, 2), format(row.R2, 3)].forEach(value => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      const testRows = state.evaluation.filter(row => String(row.split).toLowerCase() === "test");
+      drawChart("model-chart", {
+        type: "bar",
+        data: { labels: testRows.map(row => row.model), datasets: [{ label: "Test RMSE", data: testRows.map(row => number(row.RMSE)), backgroundColor: testRows.map((_, index) => CATEGORY_COLORS[index % CATEGORY_COLORS.length]), borderRadius: 5, maxBarThickness: 36 }] },
+        options: { ...chartOptions("RMSE"), indexAxis: "y", plugins: { ...chartOptions("RMSE").plugins, legend: { display: false } }, scales: { x: { ...chartOptions("RMSE").scales.y, beginAtZero: true }, y: { ...chartOptions("RMSE").scales.x, grid: { display: false } } } }
+      });
+    }
+
+    function updateDataTable() {
+      const rows = filtered(state.impact, state.scenario).filter(row => {
+        const term = document.getElementById("table-search").value.trim().toLowerCase();
+        return !term || `${row.vehicle_category} ${row.scenario} ${row.year}`.toLowerCase().includes(term);
+      }).sort((a, b) => Number(a.year) - Number(b.year) || a.vehicle_category.localeCompare(b.vehicle_category));
+      const tbody = document.querySelector("#impact-table tbody");
+      tbody.innerHTML = "";
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
+        const scenario = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = `scenario-badge scenario-${row.scenario}`;
+        badge.textContent = scenarioLabel(row.scenario);
+        scenario.appendChild(badge);
+        const values = [
+          format(row.year), categoryLabel(row.vehicle_category), null, format(row.annual_ev_sales), format(row.active_ev_fleet),
+          format(number(row.ev_electricity_demand_kwh) / 1000000, 3), format(row.operational_co2_tco2e, 1),
+          format(row.avoided_ice_co2_tco2e, 1), format(row.net_operational_co2_change_tco2e, 1),
+          format(row.consumer_avoided_fuel_cost_bdt), format(row.ev_electricity_cost_bdt),
+          format(row.survey_sample_n),
+          formatNullable(number(row.survey_sample_n) > 0 ? number(row.survey_adjusted_ev_electricity_demand_kwh) / 1000000 : null, 3),
+          formatNullable(row.survey_reported_running_cost_saving_bdt)
+        ];
+        values.forEach((value, index) => {
+          if (index === 2) { tr.appendChild(scenario); return; }
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      document.getElementById("table-count").textContent = `${rows.length} records · ${scenarioLabel(state.scenario)} scenario · ${state.start}–${state.end}`;
+      state.visibleRows = rows;
+    }
+
+    function appendCells(tableId, rows, columns) {
+      const body = document.querySelector(`#${tableId} tbody`);
+      body.innerHTML = "";
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
+        columns.forEach(column => {
+          const td = document.createElement("td");
+          td.textContent = column.format ? column.format(row[column.key]) : String(row[column.key] ?? "—");
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    function updateLocalEvidence() {
+      const years = [...new Set(state.localFleetForecast.map(row => Number(row.year)))].sort((a, b) => a - b);
+      const models = [...new Set(state.localFleetForecast.map(row => row.model))];
+      const trendColors = { persistence: "#798aa2", linear_trend: "#6684e8", log_linear_trend: "#17a47b" };
+      drawChart("local-fleet-chart", {
+        type: "line",
+        data: { labels: years, datasets: models.map(model => ({
+          label: model.replace(/_/g, " "), data: years.map(year => {
+            const row = state.localFleetForecast.find(item => Number(item.year) === year && item.model === model);
+            return row ? number(row.predicted_informal_active_fleet) : null;
+          }), borderColor: trendColors[model] || "#e99a35", borderWidth: 2, pointRadius: 0, tension: .3
+        })) },
+        options: chartOptions("Estimated fleet")
+      });
+      appendCells("local-model-table", state.localEvaluation, [
+        { key: "model" }, { key: "evaluation_split" },
+        { key: "train_through_year", format: value => formatNullable(value) },
+        { key: "n", format: value => formatNullable(value) },
+        { key: "MAE", format: value => formatNullable(value) },
+        { key: "RMSE", format: value => formatNullable(value) },
+        { key: "sMAPE_pct", format: value => formatNullable(value, 2) }
+      ]);
+      appendCells("survey-table", state.surveySummary, [
+        { key: "vehicle_type" }, { key: "sample_n", format: value => format(value) },
+        { key: "daily_travel_km_median", format: value => format(value, 1) },
+        { key: "range_per_charge_km_median", format: value => format(value, 1) },
+        { key: "cost_now_daily_BDT_median", format: value => format(value, 1) },
+        { key: "cost_before_daily_BDT_median", format: value => format(value, 1) },
+        { key: "monthly_maintenance_saving_BDT_median", format: value => format(value, 1) }
+      ]);
+      appendCells("formal-table", state.formalHistory, [
+        { key: "year" }, { key: "formal_ev_annual_registrations", format: value => format(value) },
+        { key: "formal_data_status" }
+      ]);
+    }
+
+    function updateDashboard() {
+      updateKpis();
+      updateOverviewCharts();
+      updateImpactCharts();
+      updateDataTable();
+    }
+
+    function populateFilters() {
+      const scenarios = [...new Set(state.impact.map(row => row.scenario))].sort((a, b) => ["low", "medium", "high"].indexOf(a) - ["low", "medium", "high"].indexOf(b));
+      const scenarioSelect = document.getElementById("scenario-select");
+      scenarios.forEach(scenario => {
+        const option = document.createElement("option");
+        option.value = scenario; option.textContent = scenarioLabel(scenario); scenarioSelect.appendChild(option);
+      });
+      state.scenario = scenarios.includes("medium") ? "medium" : scenarios[0];
+      scenarioSelect.value = state.scenario;
+      const years = [...new Set(state.impact.map(row => Number(row.year)))].sort((a, b) => a - b);
+      ["year-start", "year-end"].forEach(id => {
+        const select = document.getElementById(id);
+        years.forEach(year => { const option = document.createElement("option"); option.value = year; option.textContent = year; select.appendChild(option); });
+      });
+      state.start = years[0]; state.end = years[years.length - 1];
+      document.getElementById("year-start").value = state.start;
+      document.getElementById("year-end").value = state.end;
+      state.categories = [...new Set(state.impact.map(row => row.vehicle_category))].sort();
+      const categoryContainer = document.getElementById("category-filters");
+      state.categories.forEach((category, index) => {
+        const label = document.createElement("label");
+        label.className = "chip";
+        const input = document.createElement("input");
+        input.type = "checkbox"; input.checked = true; input.value = category; input.dataset.category = category;
+        input.addEventListener("change", () => {
+          state.categories = [...categoryContainer.querySelectorAll("input:checked")].map(item => item.value);
+          updateDashboard();
+        });
+        const color = document.createElement("span");
+        color.style.cssText = `width:7px;height:7px;border-radius:50%;background:${CATEGORY_COLORS[index % CATEGORY_COLORS.length]}`;
+        label.append(input, color, document.createTextNode(categoryLabel(category)));
+        categoryContainer.appendChild(label);
+      });
+    }
+
+    function downloadCsv() {
+      const rows = state.visibleRows || [];
+      if (!rows.length) return;
+      const csv = Papa.unparse(rows);
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url; link.download = `bangladesh-ev-impact-${state.scenario}-${state.start}-${state.end}.csv`;
+      document.body.appendChild(link); link.click(); link.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function setPage(name) {
+      document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.id === `page-${name}`));
+      document.querySelectorAll("[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === name));
+      window.requestAnimationFrame(() => Object.values(state.charts).forEach(chart => chart.resize()));
+    }
+
+    async function init() {
+      if (!window.Chart || !window.Papa) throw new Error("Could not load Chart.js or Papa Parse. Check your internet connection and reload.");
+      const [impact, forecast, fleet, evaluation, localEvaluation, surveySummary, localFleetForecast, formalHistory] =
+        await Promise.all(Object.entries(FILES).map(([, path]) => loadCsv(path)));
+      state.impact = impact;
+      state.forecast = forecast;
+      state.fleet = fleet;
+      state.evaluation = evaluation;
+      state.localEvaluation = localEvaluation;
+      state.surveySummary = surveySummary;
+      state.localFleetForecast = localFleetForecast;
+      state.formalHistory = formalHistory;
+      if (!impact.every(row => row.scenario && row.vehicle_category && Number.isFinite(Number(row.year)))) throw new Error("The impact CSV is missing scenario, category, or year values.");
+      populateFilters();
+      document.getElementById("scenario-select").addEventListener("change", event => { state.scenario = event.target.value; updateDashboard(); });
+      document.getElementById("year-start").addEventListener("change", event => {
+        state.start = Number(event.target.value);
+        if (state.start > state.end) { state.end = state.start; document.getElementById("year-end").value = state.end; }
+        updateDashboard();
+      });
+      document.getElementById("year-end").addEventListener("change", event => {
+        state.end = Number(event.target.value);
+        if (state.end < state.start) { state.start = state.end; document.getElementById("year-start").value = state.start; }
+        updateDashboard();
+      });
+      document.getElementById("select-all").addEventListener("click", () => {
+        document.querySelectorAll("#category-filters input").forEach(input => { input.checked = true; });
+        state.categories = [...document.querySelectorAll("#category-filters input")].map(input => input.value);
+        updateDashboard();
+      });
+      document.getElementById("clear-all").addEventListener("click", () => {
+        document.querySelectorAll("#category-filters input").forEach(input => { input.checked = false; });
+        state.categories = [];
+        updateDashboard();
+      });
+      document.getElementById("table-search").addEventListener("input", updateDataTable);
+      document.getElementById("download-csv").addEventListener("click", downloadCsv);
+      document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => setPage(button.dataset.page)));
+      updateModelResults();
+      updateLocalEvidence();
+      updateDashboard();
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("app").hidden = false;
+    }
+
+    document.addEventListener("contextmenu", event => event.preventDefault());
+
+    init().catch(error => {
+      console.error("Dashboard initialization failed:", error);
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("error-message").textContent = error.message;
+      document.getElementById("error").style.display = "block";
+    });
+  </script>
+</body>
+</html>

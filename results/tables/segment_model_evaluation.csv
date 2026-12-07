@@ -1,0 +1,17 @@
+segment,target,n,model,split,MAE,RMSE,WAPE,status,reason
+electric_cars,iea_ev_sales_cars_ev,168,CatBoost,validation,37985.19373407266,195206.83698698817,54.75596466729956,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_cars,iea_ev_sales_cars_ev,237,CatBoost,test,205141.72038765982,1198450.766805258,79.86694938155341,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_cars,iea_ev_sales_cars_ev,168,Ridge,validation,33774.85765733394,99438.31059399077,48.6867310846216,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_cars,iea_ev_sales_cars_ev,237,Ridge,test,84193.23661722192,245494.667502478,32.778593035438476,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_buses,iea_ev_sales_buses_ev,75,CatBoost,validation,1295.386363398747,3839.781907368942,54.04709512506037,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_buses,iea_ev_sales_buses_ev,103,CatBoost,test,5528.246049162346,11025.667159723627,264.6802846004163,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_buses,iea_ev_sales_buses_ev,75,Ridge,validation,9184.839446660288,35160.419005131145,383.2168573857751,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_buses,iea_ev_sales_buses_ev,103,Ridge,test,44545.34105008878,183858.477124749,2132.733138487314,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_trucks,iea_ev_sales_trucks_ev,39,CatBoost,validation,1361.1246465565448,3146.399022410214,70.16662861937934,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_trucks,iea_ev_sales_trucks_ev,68,CatBoost,test,11438.584061173007,49635.41019937804,101.25671611228822,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_trucks,iea_ev_sales_trucks_ev,39,Ridge,validation,7929.015541838401,23617.709810337947,408.744555650326,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_trucks,iea_ev_sales_trucks_ev,68,Ridge,test,18798.607369937847,61606.40885946875,166.40916739208427,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_two_three_wheelers,iea_ev_sales_two_three_wheelers_ev,119,CatBoost,validation,171883.55066939472,814632.7803584029,76.52160272268195,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_two_three_wheelers,iea_ev_sales_two_three_wheelers_ev,162,CatBoost,test,291201.25496917235,779331.41839336,120.40906936906093,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_two_three_wheelers,iea_ev_sales_two_three_wheelers_ev,119,Ridge,validation,110230.26548723914,301092.3288205972,49.073902364597785,TRAINED,Absolute sales benchmark; no total-market denominator
+electric_two_three_wheelers,iea_ev_sales_two_three_wheelers_ev,162,Ridge,test,1098539.281314398,5742414.480151949,454.2359975145941,TRAINED,Absolute sales benchmark; no total-market denominator

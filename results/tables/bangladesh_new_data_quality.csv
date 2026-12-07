@@ -1,0 +1,3 @@
+dataset,rows,year_start,year_end,formal_registration_rows_available,formal_registration_rows_missing,informal_fleet_estimate_rows,status
+Bangladesh annual EV dataset,15,2011.0,2025.0,5.0,10.0,15.0,Formal series has only five reported annual values; informal series is labeled an estimate.
+EV user survey,212,,,,,,Respondent sample is descriptive; sampling frame and population representativeness are undocumented.

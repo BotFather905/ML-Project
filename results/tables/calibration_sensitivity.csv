@@ -1,0 +1,6 @@
+profile,market,infrastructure,international_prediction_pct,calibrated_ev_share_pct,gdp_per_capita_2025_usd,grid_intensity_2025_gco2e_kwh,renewables_share_2025_pct,data_type
+very_conservative,0.45,0.35,15.0,2.3625,2597.3435233527,690.312,3.012,Assumption sensitivity
+conservative,0.55,0.45,15.0,3.7125,2597.3435233527,690.312,3.012,Assumption sensitivity
+base,0.55,0.45,15.0,3.7125,2597.3435233527,690.312,3.012,Assumption sensitivity
+optimistic,0.7,0.6,15.0,6.3,2597.3435233527,690.312,3.012,Assumption sensitivity
+very_optimistic,0.85,0.75,15.0,9.5625,2597.3435233527,690.312,3.012,Assumption sensitivity

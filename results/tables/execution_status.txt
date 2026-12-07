@@ -1,0 +1,5 @@
+CatBoost: installed and trained in this local run.
+International-panel models remain separate from Bangladesh local evidence.
+Bangladesh formal registration data calibrates formal-category starting shares only; category mix remains assumed.
+Informal active-fleet data is modeled separately as an exploratory estimate trend, not as sales.
+Survey values are sample-based impact sensitivities, not national population estimates.

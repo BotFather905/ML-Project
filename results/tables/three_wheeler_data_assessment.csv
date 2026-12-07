@@ -1,0 +1,5 @@
+vehicle_category,historical_sales_available,historical_fleet_available,usage_energy_available,projection_method,evidence_status,required_data
+easybikes,No,No,No category-specific official data,Sales-scenario plus linear category lifespan; assumption-based,"Assumption-based, not observed ML forecast","Official annual sales/registrations, active fleet, distance, kWh/km, lifespan"
+battery_auto_rickshaws,No,No,No category-specific official data,Sales-scenario plus linear category lifespan; assumption-based,"Assumption-based, not observed ML forecast","Official annual sales/registrations, active fleet, distance, kWh/km, lifespan"
+tomtoms,No,No,No category-specific official data,Sales-scenario plus linear category lifespan; assumption-based,"Assumption-based, not observed ML forecast","Official annual sales/registrations, active fleet, distance, kWh/km, lifespan"
+battery_rickshaw_vans,No,No,No category-specific official data,Sales-scenario plus linear category lifespan; assumption-based,"Assumption-based, not observed ML forecast","Official annual sales/registrations, active fleet, distance, kWh/km, lifespan"

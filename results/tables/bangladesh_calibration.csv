@@ -1,0 +1,2 @@
+international_prediction_pct,calibrated_ev_share_pct,gdp_per_capita_2025_usd,grid_intensity_2025_gco2e_kwh,renewables_share_2025_pct,calibration_basis
+15.0,3.7125,2597.3435233527,690.312,3.012,International model output scaled for Bangladesh market and charging-infrastructure maturity; not locally validated.

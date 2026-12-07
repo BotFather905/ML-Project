@@ -1,0 +1,8 @@
+year
+wdi_gdp_per_capita_current_usd
+wdi_electricity_consumption_kwh_per_capita
+ember_total_generation_emissions_intensity_gco2e_kwh
+ember_renewables_share_pct
+ember_clean_share_pct
+iea_public_slow_charging_points
+iea_public_fast_charging_points

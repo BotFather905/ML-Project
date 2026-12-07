@@ -1,0 +1,73 @@
+test,scenario,parameter,variation,2040_value,method
+sales_sensitivity,high,annual_ev_sales,-0.2,321308.5081597425,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,high,annual_ev_sales,0.0,401635.63519967813,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,high,annual_ev_sales,0.2,481962.76223961374,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,low,annual_ev_sales,-0.2,50872.872953685204,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,low,annual_ev_sales,0.0,63591.0911921065,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,low,annual_ev_sales,0.2,76309.30943052779,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,medium,annual_ev_sales,-0.2,175278.58676212543,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,medium,annual_ev_sales,0.0,219098.23345265677,±20% transparent sensitivity; not a confidence interval
+sales_sensitivity,medium,annual_ev_sales,0.2,262917.8801431881,±20% transparent sensitivity; not a confidence interval
+lifespan_sensitivity,low,fleet_level_sensitivity_proxy,-0.25,224631.42159117555,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,low,fleet_level_sensitivity_proxy,0.0,273773.7799132324,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,low,fleet_level_sensitivity_proxy,0.25,308756.61238131864,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,medium,fleet_level_sensitivity_proxy,-0.25,763205.442597464,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,medium,fleet_level_sensitivity_proxy,0.0,930542.4510787929,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,medium,fleet_level_sensitivity_proxy,0.25,1042731.4803021373,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,high,fleet_level_sensitivity_proxy,-0.25,1369837.9598797872,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,high,fleet_level_sensitivity_proxy,0.0,1671489.2131935656,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+lifespan_sensitivity,high,fleet_level_sensitivity_proxy,0.25,1870899.3349379157,Recomputed category cohort survival with lifespan ±25%; source lifespans remain assumptions
+grid_emission_factor_sensitivity,low,grid_intensity,-0.2,479239.71985090064,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,low,grid_intensity,0.0,599049.649813626,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,low,grid_intensity,0.2,718859.5797763511,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,medium,grid_intensity,-0.2,1524354.3844654418,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,medium,grid_intensity,0.0,1905442.9805818025,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,medium,grid_intensity,0.2,2286531.5766981626,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,high,grid_intensity,-0.2,2509541.109424464,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,high,grid_intensity,0.0,3136926.3867805805,Assumption ±20% around scenario grid intensity
+grid_emission_factor_sensitivity,high,grid_intensity,0.2,3764311.6641366966,Assumption ±20% around scenario grid intensity
+scenario_parameter,low,market_growth_pct,-0.2,60649.5805153058,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,market_growth_pct,0.0,63591.09119210649,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,market_growth_pct,0.2,66665.94648469829,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,adoption_rate_pct,-0.2,63467.89917065457,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,adoption_rate_pct,0.0,63591.09119210649,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,adoption_rate_pct,0.2,63619.68584709739,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,saturation_pct,-0.2,50872.8729536852,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,saturation_pct,0.0,63591.09119210649,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,saturation_pct,0.2,76309.30943052776,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,policy_support_index,-0.2,60140.740902290476,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,policy_support_index,0.0,63591.09119210649,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,policy_support_index,0.2,66556.67059394647,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,charging_index,-0.2,60140.740902290476,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,charging_index,0.0,63591.09119210649,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,low,charging_index,0.2,66556.67059394647,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,market_growth_pct,-0.2,199545.7979885713,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,market_growth_pct,0.0,219098.23345265677,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,market_growth_pct,0.2,240435.92967024652,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,adoption_rate_pct,-0.2,219092.9706093039,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,adoption_rate_pct,0.0,219098.23345265677,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,adoption_rate_pct,0.2,219098.69376932262,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,saturation_pct,-0.2,175278.58676212543,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,saturation_pct,0.0,219098.23345265677,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,saturation_pct,0.2,262917.88014318806,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,policy_support_index,-0.2,207210.31583526905,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,policy_support_index,0.0,219098.23345265677,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,policy_support_index,0.2,219098.74470550707,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,charging_index,-0.2,207210.31583526905,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,charging_index,0.0,219098.23345265677,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,medium,charging_index,0.2,219098.74470550707,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,market_growth_pct,-0.2,349725.8046739736,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,market_growth_pct,0.0,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,market_growth_pct,0.2,460703.34506471804,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,adoption_rate_pct,-0.2,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,adoption_rate_pct,0.0,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,adoption_rate_pct,0.2,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,saturation_pct,-0.2,321308.5081597424,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,saturation_pct,0.0,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,saturation_pct,0.2,481460.8672710854,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,policy_support_index,-0.2,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,policy_support_index,0.0,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,policy_support_index,0.2,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,charging_index,-0.2,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,charging_index,0.0,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed
+scenario_parameter,high,charging_index,0.2,401635.6351996781,Full 2027-2040 sales recalculation with one parameter perturbed

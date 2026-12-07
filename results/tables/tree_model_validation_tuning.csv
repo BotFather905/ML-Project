@@ -1,0 +1,13 @@
+model,candidate,validation_RMSE
+Random Forest,"RandomForestRegressor(max_depth=8, min_samples_leaf=2, n_estimators=150,
+                      n_jobs=-1, random_state=42)",11.266462681105795
+Random Forest,"RandomForestRegressor(max_depth=12, min_samples_leaf=3, n_estimators=200,
+                      n_jobs=-1, random_state=42)",11.483732339084925
+Extra Trees,"ExtraTreesRegressor(max_depth=8, min_samples_leaf=2, n_estimators=150,
+                    n_jobs=-1, random_state=42)",10.266078453873803
+Extra Trees,"ExtraTreesRegressor(max_depth=12, min_samples_leaf=3, n_estimators=200,
+                    n_jobs=-1, random_state=42)",10.778946812922175
+HistGradientBoosting,"HistGradientBoostingRegressor(l2_regularization=1.0, max_depth=4, max_iter=80,
+                              random_state=42)",11.658045246788054
+HistGradientBoosting,"HistGradientBoostingRegressor(l2_regularization=1.0, max_depth=6,
+                              random_state=42)",11.533347194945899

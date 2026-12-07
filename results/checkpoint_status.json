@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "timestamp": "2026-12-07T10:11:21.262019",
+  "stages": [
+    "audit",
+    "preprocessing",
+    "model_training",
+    "bangladesh_local_evidence",
+    "forecasting",
+    "fleet",
+    "impact",
+    "sensitivity",
+    "monte_carlo",
+    "consistency"
+  ],
+  "colab_verified": false,
+  "supplemental_refresh": [
+    "scenario_survey_impact_sensitivity",
+    "sensitivity_analysis",
+    "monte_carlo"
+  ]
+}
